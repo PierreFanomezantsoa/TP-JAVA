@@ -2,7 +2,7 @@ package fr.emse.test;
 
 import java.util.Vector;
 
-class MoneyBag {
+class MoneyBag implements IMoney {
 
     private Vector<Money> fMonies = new Vector<Money>();
 
@@ -41,9 +41,9 @@ class MoneyBag {
 
         if (this.fMonies.size() != other.fMonies.size()) return false;
 
-        for (Money m : this.fMonies) {
+        for (IMoney m : this.fMonies) {
             boolean found = false;
-            for (Money o : other.fMonies) {
+            for (IMoney o : other.fMonies) {
                 if (m.equals(o)) {
                     found = true;
                     break;
@@ -53,10 +53,31 @@ class MoneyBag {
         }
         return true;
     }
+    
+    @Override
+    public IMoney add(IMoney m) {
+        return m.addMoneyBag(this);
+    }
+
+    @Override
+    public IMoney addMoney(Money m) {
+        MoneyBag newBag = new MoneyBag(fMonies.toArray(new Money[0]));
+        newBag.appendMoney(m);
+        return newBag;
+    }
+
+    @Override
+    public IMoney addMoneyBag(MoneyBag mb) {
+        MoneyBag newBag = new MoneyBag(fMonies.toArray(new Money[0]));
+        for (Money m : mb.fMonies) newBag.appendMoney(m);
+        return newBag;
+    }
+
+    
     @Override
     public int hashCode() {
         int hash = 17;
-        for (Money m : fMonies) {
+        for (IMoney m : fMonies) {
             hash = 31 * hash + m.hashCode();
         }
         return hash;

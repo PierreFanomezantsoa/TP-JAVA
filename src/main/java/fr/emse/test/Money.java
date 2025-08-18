@@ -1,6 +1,6 @@
 package fr.emse.test;
 
-public class Money {
+public class Money implements IMoney {
 
     private int fAmount;
     private String fCurrency;
@@ -18,9 +18,21 @@ public class Money {
         return fCurrency;
     }
 
-    public Money add(Money m) {
-        return new Money(amount() + m.amount(), currency());
+    @Override
+    public IMoney add(IMoney aMoney) {
+        if (aMoney instanceof Money) {
+            Money m = (Money) aMoney;
+            if (m.currency().equals(currency())) {
+                return new Money(amount() + m.amount(), currency());
+            } else {
+                return new MoneyBag(this, m);
+            }
+        } else if (aMoney instanceof MoneyBag) {
+            return ((MoneyBag) aMoney).add(this);
+        }
+        return null;
     }
+    
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -29,4 +41,16 @@ public class Money {
         return this.fAmount == other.fAmount &&
                this.fCurrency.equals(other.fCurrency);
     }
+
+	@Override
+	public IMoney addMoney(Money m) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public IMoney addMoneyBag(MoneyBag mb) {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }
